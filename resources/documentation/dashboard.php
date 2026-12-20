@@ -30,6 +30,12 @@ return [
             ['Gestionar la solicitud', 'Actualiza los datos o el estado desde el detalle. Si corresponde descartar el lead, registra el motivo.', 'leads.manage'],
             ['Convertir a candidato', 'Usa la conversión disponible en el detalle. Al crear el candidato, se intenta enviar la precalificación por correo y el resultado queda en el historial.', 'candidates.convert'],
         ]],
+        'referrals' => ['Reclutamiento', 'Referidos', 'admin.referrals.index', 'referrals.view', [
+            ['Registrar un referidor', 'Crea una persona externa, modelo, monitor o integrante del equipo. El sistema genera un código único y un enlace público.'],
+            ['Compartir el enlace', 'Envía el enlace al referidor. Cuando una persona entra a /apply?ref=CODIGO, el formulario conserva la atribución y muestra Referido como fuente.'],
+            ['Seguir el resultado', 'Consulta los leads atribuidos, su estado y las conversiones. El lead continúa por el mismo flujo de reclutamiento sin duplicar el onboarding.', 'referrals.view'],
+            ['Revisar la calidad', 'Compara clics, leads, entrevistas y conversiones por referidor antes de definir incentivos o nuevas campañas.', 'referrals.manage'],
+        ]],
         'candidates' => ['Reclutamiento', 'Candidatos', 'admin.candidates', 'candidates.view', [
             ['Abrir un expediente', 'Filtra por estado o tipo. Abre el perfil y revisa el estado del proceso, el historial y la recomendación.'],
             ['Gestionar la precalificación', 'Comprueba si se envió por correo y si Didit concluyó. Cuando se completa y hay franjas futuras, el sistema intenta invitar a entrevista. Si se pausa, revisa el motivo en el historial.', 'candidates.request_documents'],

@@ -120,7 +120,7 @@ class GroqChatService
         $map = [
             '/admin/recruitment' => 'Pipeline', '/admin/leads' => 'Leads', '/admin/candidates' => 'Candidatos',
             '/admin/interviews' => 'Entrevistas', '/admin/operations' => 'Operación diaria', '/admin/platforms' => 'Plataformas',
-            '/admin/documentation' => 'Documentación', '/admin/access' => 'Roles y permisos', '/admin/users' => 'Usuarios',
+            '/admin/documentation' => 'Documentación', '/admin/referrals' => 'Referidos', '/admin/access' => 'Roles y permisos', '/admin/users' => 'Usuarios',
             '/monitor' => 'Portal de monitor', '/model' => 'Portal de modelo',
         ];
 

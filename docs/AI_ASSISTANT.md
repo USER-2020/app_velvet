@@ -49,6 +49,7 @@ Cuando la pregunta contiene términos estadísticos, el servidor puede entregar:
 - Etapas y cantidades del pipeline.
 - Distribución de modelos y monitores.
 - Conteos de leads, candidatos, entrevistas, evaluaciones, onboarding y activos.
+- Cuando un administrador pregunta por referidos, también puede recibir únicamente los agregados autorizados de referidores activos, leads atribuidos y conversiones. No se envían nombres, correos, teléfonos ni códigos personales de referidores.
 
 Las estadísticas se entregan como agregados. El contexto de IA no incluye nombres, correos, teléfonos, credenciales ni documentos personales.
 

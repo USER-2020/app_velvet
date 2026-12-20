@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\PlatformDocumentation;
+use App\Models\Lead;
+use App\Models\ReferralPartner;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -22,6 +24,13 @@ class GroqAssistantContextService
             $statistics = $this->recruitmentStatistics($user);
             if ($statistics !== null) {
                 $sections[] = "DATOS OPERATIVOS AUTORIZADOS (últimos 30 días):\n".json_encode($statistics, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            }
+            if ($user->hasRole(['admin', 'super_admin']) && preg_match('/referid|referido|referida/iu', $message)) {
+                $sections[] = "DATOS DE REFERIDOS AUTORIZADOS:\n".json_encode([
+                    'referidores_activos' => ReferralPartner::where('active', true)->count(),
+                    'leads_referidos' => Lead::whereNotNull('referral_partner_id')->count(),
+                    'leads_referidos_convertidos' => Lead::whereNotNull('referral_partner_id')->where('status', 'CONVERTED')->count(),
+                ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             }
         }
 

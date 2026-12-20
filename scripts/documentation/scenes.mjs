@@ -11,6 +11,11 @@ export const scenes = {
         [/Editar datos/, '@lead', 'Sofía'],
         [/Convertir a candidato|Convertir en candidato|Crear candidato/, '@lead', null, 'submit'],
     ],
+    referrals: [
+        ['[data-tour="referrals-module"]'],
+        [/Nuevo referidor/],
+        ['main table, [data-tour="referrals-module"] section:last-child'],
+    ],
     candidates: [
         ['main a[href^="/admin/candidates/"]'],
         [/Enviar formulario|Reenviar formulario/, '@prequalCandidate', null, 'focus'],

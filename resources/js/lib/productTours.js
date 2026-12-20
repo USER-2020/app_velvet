@@ -1,4 +1,4 @@
-export const TOUR_VERSION = 10;
+export const TOUR_VERSION = 11;
 
 const hasPermission = (permission) => (can) => !permission || can(permission);
 
@@ -26,6 +26,14 @@ export const productTours = {
         steps: [
             { element: 'a[href="/admin/leads"]', popover: { title: 'Leads', description: 'Aquí llegan las solicitudes nuevas enviadas desde el onboarding público.' } },
             { element: 'main', popover: { title: 'Gestiona cada solicitud', description: 'Busca una persona, abre su aplicación y continúa el proceso: contacto, entrevista o descarte.' } },
+        ],
+    },
+    referrals: {
+        available: hasPermission('referrals.view'),
+        steps: [
+            { element: 'a[href="/admin/referrals"]', popover: { title: 'Referidos', description: 'Mide qué personas, modelos o monitores generan nuevas inscripciones para Velvet.' } },
+            { element: '[data-tour="referrals-module"]', popover: { title: 'Atribución de origen', description: 'Cada lead referido queda asociado a un enlace y a un código único; así puedes seguir su avance sin perder la fuente.' } },
+            { element: '[data-tour="referrals-module"] button', optional: true, popover: { title: 'Crear un referidor', description: 'Registra una persona externa o interna y genera su enlace público para compartirlo.' } },
         ],
     },
     'lead-flow': {
@@ -386,6 +394,7 @@ export function tourKeyForPath(url) {
     if (path === '/admin' || path === '/admin/recruitment') return 'pipeline';
     if (/^\/admin\/leads\/[^/]+$/.test(path)) return 'lead-flow';
     if (path.startsWith('/admin/leads')) return 'leads';
+    if (path.startsWith('/admin/referrals')) return 'referrals';
     if (/^\/admin\/candidates\/[^/]+$/.test(path)) return 'candidate-flow';
     if (path.startsWith('/admin/candidates')) return 'candidates';
     if (path.startsWith('/admin/interviews')) return 'interviews';

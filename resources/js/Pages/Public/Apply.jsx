@@ -95,15 +95,15 @@ function BrandPanel() {
     return <aside className="apply-brand-panel"><div className="apply-brand-panel__image" aria-hidden="true"><img src="/onboarding/profile-model.webp" alt="" /><span /></div><Link href="/" className="apply-brand-panel__logo"><BrandMark className="h-auto w-full max-w-[19rem]" /></Link><div className="apply-brand-panel__copy"><p className="apply-brand-panel__eyebrow">Onboarding</p><h2>Tu historia<br />comienza<br /><em>aquí.</em></h2><span className="apply-brand-panel__rule" /><p className="apply-brand-panel__description">Nos encanta conocer<br />personas reales, con sueños<br />grandes y disciplina para<br />hacerlos realidad.</p></div><footer className="apply-brand-panel__footer"><p>“El talento adecuado<br />siempre encuentra su lugar.”</p><strong>THE VELVET STUDIO</strong><small>REAL PEOPLE. BIGGER STORIES.</small></footer></aside>;
 }
 
-export default function Apply({ type = 'MODEL', draft = null }) {
+export default function Apply({ type = 'MODEL', draft = null, referral = null }) {
     const [step, setStep] = useState(() => getStoredProgress().currentStep || 0);
     const [error, setError] = useState('');
     const [privacyOpen, setPrivacyOpen] = useState(false);
     const [saving, setSaving] = useState(false);
-    const form = useForm({ candidate_type: type, first_name: '', last_name: '', sex: '', phone: '', email: '', country: 'Colombia', city: 'Manizales', birth_date: '', experience: '', experience_years: '', speaks_english: false, english_level: '', availability: 'Tiempo completo', work_mode: 'En estudio', source: '', motivation: '', data_consent: false });
+    const form = useForm({ candidate_type: type, first_name: '', last_name: '', sex: '', phone: '', email: '', country: 'Colombia', city: 'Manizales', birth_date: '', experience: '', experience_years: '', speaks_english: false, english_level: '', availability: 'Tiempo completo', work_mode: 'En estudio', source: referral ? 'Referido' : '', referral_code: referral?.code || '', motivation: '', data_consent: false });
     const set = (name) => (event) => { form.clearErrors(name); form.setData(name, event.target.value); };
 
-    useEffect(() => { if (draft) { const draftData = { ...form.data, ...draft.data, candidate_type: draft.candidate_type || form.data.candidate_type }; form.setData({ ...draftData, country: draftData.country || 'Colombia', city: draftData.city || 'Manizales' }); setStep(draft.current_step || 0); } }, [draft]);
+    useEffect(() => { if (draft) { const draftData = { ...form.data, ...draft.data, candidate_type: draft.candidate_type || form.data.candidate_type, ...(referral ? { source: 'Referido', referral_code: referral.code } : {}) }; form.setData({ ...draftData, country: draftData.country || 'Colombia', city: draftData.city || 'Manizales' }); setStep(draft.current_step || 0); } }, [draft, referral?.code]);
     useEffect(() => { if (form.data.work_mode !== 'En estudio') form.setData('work_mode', 'En estudio'); }, [form.data.work_mode]);
     useEffect(() => { const navigate = (event) => { setError(''); setStep(event.detail); }; window.addEventListener('velvet:navigate-step', navigate); return () => window.removeEventListener('velvet:navigate-step', navigate); }, []);
     useEffect(() => {

@@ -29,6 +29,10 @@
         .progress { display: flex; gap: 10px; margin-top: 32px; }
         .progress span { width: 35px; height: 6px; border-radius: 6px; background: #675073; }
         .progress .reached { background: #eab0f6; }
+        .flow { display: flex; align-items: center; gap: 12px; margin-top: 34px; max-width: 1050px; }
+        .flow span { border: 1px solid #8e55a0; border-radius: 10px; background: #261735; color: #f9eaff; padding: 12px 15px; font-size: 18px; }
+        .flow i { width: 28px; height: 2px; background: #d56bea; }
+        .cursor { position: absolute; width: 24px; height: 32px; left: 78%; top: 58%; background: #fff; clip-path: polygon(0 0,100% 64%,58% 67%,74% 91%,52% 100%,36% 73%,5% 91%); filter: drop-shadow(0 1px 2px #000); }
         @if ($preview)
         body { display: flex; height: 100vh; flex-direction: column; overflow: hidden; }
         .composition { width: 100%; height: auto; min-height: 0; flex: 1; overflow-y: auto; }
@@ -40,6 +44,10 @@
         .description { font-size: clamp(15px, 2.4vw, 20px); }
         .progress { margin-top: 18px; }
         .progress span { width: 22px; height: 4px; }
+        .flow { gap: 5px; margin-top: 18px; max-width: 100%; overflow-x: auto; }
+        .flow span { flex: 0 0 auto; padding: 8px; font-size: 11px; }
+        .flow i { width: 10px; }
+        .cursor { width: 18px; height: 25px; left: 82%; top: 60%; }
         .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px; background: #241831; }
         button { min-height: 40px; border: 1px solid #ac78bf; border-radius: 8px; background: #392748; color: #fff; padding: 4px 9px; font: inherit; font-size: 13px; cursor: pointer; }
         button:disabled { opacity: .6; cursor: default; }
@@ -55,6 +63,10 @@
                 <p class="step-number">Paso {{ $loop->iteration }} de {{ $loop->count }}</p>
                 <h1>{{ $step['title'] }}</h1>
                 <p class="description">{{ $step['description'] }}</p>
+                @if ($flow['key'] === 'referrals')
+                    <div class="flow" aria-label="Flujo de datos simulado"><span>Enlace ?ref=CODIGO</span><i></i><span>Formulario /apply</span><i></i><span>Lead atribuido</span><i></i><span>Conversión</span></div>
+                    <span class="cursor" aria-hidden="true"></span>
+                @endif
                 <div class="progress" aria-hidden="true">
                     @for ($i = 0; $i < $loop->count; $i++)
                         <span @class(['reached' => $i <= $loop->index])></span>

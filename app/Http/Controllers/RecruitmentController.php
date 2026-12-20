@@ -52,25 +52,51 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use App\Models\User;
+use App\Models\ReferralPartner;
 
 class RecruitmentController extends Controller
 {
     public function apply(Request $request): Response
     {
         $type = $request->string('type', 'MODEL')->upper()->value();
+        $referral = null;
+        if ($code = trim((string) $request->query('ref'))) {
+            $partner = ReferralPartner::query()->where('code', strtoupper($code))->where('active', true)->first();
+            if ($partner) {
+                $request->session()->put('referral_partner', ['id' => $partner->id, 'code' => $partner->code]);
+                $referral = ['code' => $partner->code, 'name' => $partner->name];
+            }
+        }
+        if (! $referral && $request->session()->has('referral_partner')) {
+            $stored = $request->session()->get('referral_partner');
+            $partner = ReferralPartner::query()->whereKey($stored['id'] ?? null)->where('active', true)->first();
+            $referral = $partner ? ['code' => $partner->code, 'name' => $partner->name] : null;
+        }
         $draft = $request->cookie('velvet_visitor_token')
             ? OnboardingDraft::where('visitor_token', $request->cookie('velvet_visitor_token'))->first()
             : null;
 
         return Inertia::render('Public/Apply', [
             'type' => $type,
+            'referral' => $referral,
             'draft' => $draft ? ['current_step' => $draft->current_step, 'candidate_type' => $draft->candidate_type, 'data' => $draft->data] : null,
         ]);
     }
 
     public function store(StoreLeadRequest $request, CreateLead $createLead): Response
     {
-        $lead = $createLead->handle($request->validated());
+        $data = $request->validated();
+        $storedReferral = $request->session()->get('referral_partner');
+        $partner = $storedReferral
+            ? ReferralPartner::query()->whereKey($storedReferral['id'] ?? null)->where('code', $storedReferral['code'] ?? null)->where('active', true)->first()
+            : null;
+        if ($partner) {
+            $data['source'] = 'Referido';
+            $data['referral_code'] = $partner->code;
+            $data['referral_partner_id'] = $partner->id;
+        }
+        $lead = $createLead->handle($data);
+        $request->session()->forget('referral_partner');
 
         if ($token = $request->cookie('velvet_visitor_token')) {
             OnboardingDraft::where('visitor_token', $token)->delete();

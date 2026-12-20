@@ -40,6 +40,11 @@ class Lead extends Model
         return $this->hasMany(LeadDocument::class);
     }
 
+    public function referralPartner()
+    {
+        return $this->belongsTo(ReferralPartner::class);
+    }
+
     public function getFullNameAttribute(): string
     {
         return trim("{$this->first_name} {$this->last_name}");

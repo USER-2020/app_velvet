@@ -23,7 +23,7 @@ class StoreLeadRequest extends FormRequest
             'experience_years' => ['nullable', 'required_if:candidate_type,MONITOR', Rule::in(['1', '2', '3_PLUS'])],
             'speaks_english' => ['required', 'boolean'], 'english_level' => [Rule::requiredIf(fn () => $this->boolean('speaks_english')), 'nullable', Rule::in(['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'NATIVE'])],
             'availability' => ['required', 'string', 'max:100'], 'work_mode' => ['required', 'string', 'max:100', 'in:En estudio'],
-            'source' => ['nullable', 'string', 'max:100'], 'motivation' => ['nullable', 'string', 'max:5000'],
+            'source' => ['nullable', 'string', 'max:100'], 'referral_code' => ['nullable', 'string', 'max:80'], 'motivation' => ['nullable', 'string', 'max:5000'],
             'goals' => ['nullable', 'array'], 'goals.*' => ['string', 'max:100'], 'data_consent' => ['accepted'],
             'identity_document' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
         ];

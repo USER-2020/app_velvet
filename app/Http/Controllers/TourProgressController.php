@@ -14,6 +14,7 @@ class TourProgressController extends Controller
         'platform-welcome',
         'pipeline',
         'leads',
+        'referrals',
         'lead-flow',
         'candidates',
         'candidate-flow',

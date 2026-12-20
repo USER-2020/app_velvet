@@ -1,6 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
-import { FiActivity, FiBell, FiBookOpen, FiBriefcase, FiCalendar, FiChevronDown, FiClipboard, FiClock, FiCompass, FiCpu, FiDatabase, FiFileText, FiGlobe, FiGrid, FiHeart, FiHome, FiLink, FiLogOut, FiMenu, FiSearch, FiSettings, FiSun, FiUser, FiUserCheck, FiUsers, FiX } from 'react-icons/fi';
+import { FiActivity, FiBell, FiBookOpen, FiBriefcase, FiCalendar, FiChevronDown, FiClipboard, FiClock, FiCompass, FiCpu, FiDatabase, FiFileText, FiGlobe, FiGrid, FiHeart, FiHome, FiLink, FiLogOut, FiMenu, FiSearch, FiSettings, FiShare2, FiSun, FiUser, FiUserCheck, FiUsers, FiX } from 'react-icons/fi';
 import BrandMark from '@/Components/BrandMark';
 import { useAuthorization } from '@/lib/authorization';
 import toast from 'react-hot-toast';
@@ -19,7 +19,7 @@ function notificationHref(item) {
 
 const sections = [
     { label: 'Guías', items: [['Visitas guiadas', '/admin/guided-tours', FiCompass]] },
-    { label: 'Reclutamiento', items: [['Leads', '/admin/leads', FiUsers], ['Candidatos', '/admin/candidates', FiUserCheck], ['Entrevistas', '/admin/interviews', FiCalendar], ['Contratación', '/admin/contracting', FiBriefcase], ['Calendario', '/admin/calendar', FiCalendar], ['Pipeline', '/admin/recruitment', FiGrid]] },
+    { label: 'Reclutamiento', items: [['Leads', '/admin/leads', FiUsers], ['Referidos', '/admin/referrals', FiShare2], ['Candidatos', '/admin/candidates', FiUserCheck], ['Entrevistas', '/admin/interviews', FiCalendar], ['Contratación', '/admin/contracting', FiBriefcase], ['Calendario', '/admin/calendar', FiCalendar], ['Pipeline', '/admin/recruitment', FiGrid]] },
     { label: 'Onboarding', items: [['Procesos', '/admin/processes', FiClipboard], ['Validaciones', '/admin/validations', FiFileText], ['Documentos', '/admin/documents', FiFileText]] },
     { label: 'Personas', items: [['Modelos', '/admin/candidates?type=MODEL', FiUsers], ['Monitores', '/admin/candidates?type=MONITOR', FiBriefcase], ['Wishlist y estrategias', '/admin/model-planning', FiHeart]] },
     { label: 'Operación', items: [['Operación diaria', '/admin/operations', FiClipboard], ['Sesiones', '/admin/work-sessions', FiCalendar], ['Station Manager', '/admin/station-manager', FiLink], ['Plataformas', '/admin/platforms', FiDatabase], ['Administración', '/admin/administration', FiBriefcase], ['Rooms', '/admin/rooms', FiHome]] },
@@ -54,6 +54,7 @@ function isActive(label, url) {
     if (label === 'Calendario') return path === '/admin/calendar';
     if (label === 'Candidatos') return path === '/admin/candidates' && !query.includes('type=') && !query.includes('status=');
     if (label === 'Leads') return path === '/admin/leads' && !query.includes('status=NEW');
+    if (label === 'Referidos') return path.startsWith('/admin/referrals');
     if (label === 'Validaciones') return path === '/admin/validations';
     if (label === 'Documentos') return path === '/admin/documents';
     if (label === 'Pipeline') return path === '/admin/recruitment' || path === '/admin';
@@ -76,6 +77,7 @@ function isActive(label, url) {
 
 const requiredPermissions = {
     Leads: 'leads.view',
+    Referidos: 'referrals.view',
     Candidatos: 'candidates.view',
     Entrevistas: 'interviews.view',
     Contratación: 'contracts.create',

@@ -25,6 +25,7 @@ use App\Http\Controllers\AgentWorkSessionController;
 use App\Http\Controllers\GroqAssistantController;
 use App\Http\Controllers\ModelPlanningController;
 use App\Http\Controllers\ModelPortalController;
+use App\Http\Controllers\ReferralController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -124,6 +125,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/{document}/download', [PortalRoomController::class, 'downloadContractDocument'])->name('download');
     });
     Route::prefix('admin')->name('admin.')->group(function () {
+        Route::middleware('permission:referrals.view')->prefix('referrals')->name('referrals.')->group(function () {
+            Route::get('/', [ReferralController::class, 'index'])->name('index');
+            Route::post('/', [ReferralController::class, 'store'])->middleware('permission:referrals.manage')->name('store');
+            Route::patch('/{referralPartner}/toggle', [ReferralController::class, 'toggle'])->middleware('permission:referrals.manage')->name('toggle');
+        });
         Route::get('/ai-assistant', [GroqAssistantController::class, 'index'])->middleware('permission:ai.manage')->name('ai.index');
         Route::put('/ai-assistant', [GroqAssistantController::class, 'update'])->middleware('permission:ai.manage')->name('ai.update');
         Route::get('/work-sessions', [AgentWorkSessionController::class, 'index'])->middleware('permission:dashboard.view')->name('work-sessions');
